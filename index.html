@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Crane-X: полный аудит + спецификация редизайна v1</title>
+<meta name="description" content="Аудит и спецификация редизайна IKSCRANE / Crane-X v1 со splash MP4"/>
+<meta name="robots" content="index,follow"/>
+<style>
+:root{--ink:#15202b;--soft:#3a4654;--brand:#e57a00;--paper:#f3f5f7;--line:#d5dde6;--white:#fff;--max:920px}
+*{box-sizing:border-box}
+body{margin:0;font:17px/1.55 "Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(180deg,#eef1f4,#f3f5f7);padding:0 0 4rem}
+.top{background:#15202b;color:#fff;padding:1.25rem 1.25rem 1.5rem}
+.top .brand{font:700 0.75rem/1 Oswald,Arial Narrow,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:var(--brand);margin:0 0 .5rem}
+.top h1{font:600 1.55rem/1.2 Oswald,Arial Narrow,sans-serif;margin:0 auto .5rem;letter-spacing:.02em;max-width:var(--max)}
+.top p{margin:0 auto;max-width:var(--max);opacity:.85;font-size:.95rem}
+.wrap{max-width:var(--max);margin:0 auto;padding:1.5rem 1.25rem}
+h2{font:600 1.35rem/1.25 Oswald,Arial Narrow,sans-serif;margin:2.2rem 0 .85rem;letter-spacing:.02em;border-bottom:2px solid var(--brand);padding-bottom:.35rem}
+h3{font:600 1.1rem/1.3 Oswald,Arial Narrow,sans-serif;margin:1.5rem 0 .55rem}
+p{margin:.55rem 0}
+a{color:#b85f00}
+code{font:0.88em/1.4 ui-monospace,Consolas,monospace;background:#e8ecf0;padding:.1em .35em;border-radius:3px}
+pre{background:#15202b;color:#e8ecf0;padding:1rem 1.1rem;overflow:auto;border-radius:4px;font-size:.85rem}
+pre code{background:transparent;color:inherit;padding:0}
+.table-wrap{overflow:auto;margin:1rem 0;border:1px solid var(--line);border-radius:4px;background:var(--white)}
+table{border-collapse:collapse;width:100%;font-size:.9rem}
+th,td{border-bottom:1px solid var(--line);padding:.55rem .65rem;text-align:left;vertical-align:top}
+th{background:#e8ecf0;font-weight:700;white-space:nowrap}
+tr:last-child td{border-bottom:0}
+ul,ol{margin:.4rem 0 .8rem;padding-left:1.25rem}
+li{margin:.25rem 0}
+hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
+.meta{display:flex;flex-wrap:wrap;gap:.5rem;margin:1rem auto 0;max-width:var(--max)}
+.chip{background:rgba(229,122,0,.15);color:#ffc27a;border:1px solid rgba(229,122,0,.35);padding:.25rem .55rem;border-radius:3px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.footer{max-width:var(--max);margin:2rem auto 0;padding:0 1.25rem;color:var(--soft);font-size:.85rem}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="brand">IKSCRANE · Crane-X</div>
+  <h1>Полный аудит + спецификация редизайна v1</h1>
+  <p>Рабочая копия Сайт Crane-X-v2 · splash MP4 4,5 с · приоритет: вау на входе + конверсия в КП</p>
+  <div class="meta"><span class="chip">v1.0</span><span class="chip">2026-12-14</span><span class="chip">public share</span></div>
+</header>
+<main class="wrap">
+<p><strong>Версия:</strong> 1.0 · <strong>Дата:</strong> 2026-12-14  </p>
+<p><strong>Рабочая копия:</strong> <code>Сайт Crane-X-v2</code> · <strong>Live:</strong> https://crane-x.ru/  </p>
+<p><strong>Бренд:</strong> IKSCRANE / ООО «ПСГ»  </p>
+<p><strong>Приоритет заказчика:</strong> «вау» на входе (splash + hero) <strong>и</strong> максимум конверсии в КП  </p>
+<p><strong>Splash-файл:</strong> <code>Crane-X_лазерная_заставка НОВАЯ.mp4</code> (~845 KB, длительность <strong>4,5 с</strong>)</p>
+
+<p>Специалисты в таблице аудита: <strong>UX</strong> · <strong>Copy</strong> · <strong>Psych</strong> · <strong>Visual</strong> · <strong>SEO</strong></p>
+
+<hr/>
+
+<h2 id="1-источники">1. Источники</h2>
+
+<h3>Локальные (v2)</h3>
+<div class="table-wrap"><table><thead><tr><th>Файл</th><th>Зачем</th></tr></thead><tbody>
+<tr><td><code>README-V2.md</code></td><td>Контур рабочей копии</td></tr>
+<tr><td><code>site/index.html</code></td><td>Hero, оффер, воронка главной</td></tr>
+<tr><td><code>site/arenda/index.html</code></td><td>Шаблон аренды</td></tr>
+<tr><td><code>site/prodazha/index.html</code></td><td>Шаблон продажи</td></tr>
+<tr><td><code>site/catalog/index.html</code></td><td>Каталог + фильтры</td></tr>
+<tr><td><code>site/catalog/zoomlion-tc6013-8a.html</code></td><td>Карточка модели + sticky КП</td></tr>
+<tr><td><code>site/contacts/index.html</code></td><td>Форма КП</td></tr>
+<tr><td><code>site/about/index.html</code></td><td>Доверие / реквизиты</td></tr>
+<tr><td><code>site/assets/css/main.css</code></td><td>Токены, hero, motion, mobile-bar</td></tr>
+<tr><td><code>site/assets/js/main.js</code></td><td>Меню, reveal, submit форм</td></tr>
+</tbody></table></div>
+
+<h3>Live</h3>
+<ul>
+<li>https://crane-x.ru/ — сверка брендинга и оффер-цифр (факт расхождения с v2)</li>
+</ul>
+
+<h3>Splash</h3>
+<ul>
+<li><code>C:\Users\Galaxy\Downloads\Crane-X_лазерная_заставка НОВАЯ.mp4</code></li>
+<li>Копия для docs: <code>Сайт Crane-X-v2/docs/_splash-source.mp4</code></li>
+<li>Метаданные: MP4, <strong>844 527 байт</strong>, timescale 1000, duration <strong>4500 → 4,5 с</strong></li>
+</ul>
+
+<h3>Скилл</h3>
+<ul>
+<li><code>conversion-psychologist</code> (боль → механизм → результат → низкий риск; честность; CTA без ложного urgency)</li>
+</ul>
+
+<h3>Не источники (гипотезы помечены отдельно)</h3>
+<ul>
+<li>Нет подтверждённых долей рынка / «№1» / ROI-% в файлах заказчика → такие формулировки <strong>запрещены</strong>.</li>
+</ul>
+
+<hr/>
+
+<h2 id="2-резюме-для-лпр">2. Резюме для ЛПР</h2>
+
+<ol>
+<li><strong>Вход будет «как у сильного OEM-игрока»:</strong> лазерный splash 4,5 с + Skip → чистый full-bleed hero с IKSCRANE как главным сигналом, без двух абзацев текста в первом экране.</li>
+<li><strong>Путь к КП не удлиняется:</strong> splash только при первом визите (<code>localStorage</code>), Skip всегда виден; после fade сразу доступны «Каталог» и «Получить КП».</li>
+<li><strong>Доверие чинится фактами, не слоганами:</strong> убрать «реквизиты уточняются», выровнять цифры каталога live↔v2, честно описать, что форма пока локально подтверждает заявку (без фейкового «отправлено на сервер»).</li>
+<li><strong>Внутренние страницы перестают быть «пустыми оболочками»:</strong> аренда/продажа получают структуру «что входит → тоннаж → риск/сервис → КП», а не meta-description в теле.</li>
+<li><strong>Заявки:</strong> ожидаемый эффект — рост завершения форм и кликов в КП за счёт ясности оффера и снижения тревоги; «вау» работает как бренд-сигнал, не как барьер.</li>
+</ol>
+
+<hr/>
+
+<h2 id="3-аудит-as-is">3. Аудит as-is</h2>
+
+<div class="table-wrap"><table><thead><tr><th>#</th><th>Блок / страница</th><th>Проблема</th><th>Доказательство</th><th>Severity</th><th>Специалист</th></tr></thead><tbody>
+<tr><td>1</td><td>Главная · hero</td><td>Бюджет первого viewport перегружен: 2 длинных <code>hero__lead</code> <strong>после</strong> CTA</td><td><code>site/index.html</code> §<code>.hero</code></td><td><strong>P0</strong></td><td>UX / Copy</td></tr>
+<tr><td>2</td><td>Главная · hero</td><td>На мобиле длинный lead отодвигает оффер-strip и capacity ниже fold</td><td>CSS <code>.hero</code> min-height + 2× lead</td><td><strong>P0</strong></td><td>UX / Visual</td></tr>
+<tr><td>3</td><td>Live ↔ v2</td><td>Расхождение оффера: live <strong>134 модели / 4–18 т</strong>, v2 <strong>158 / 4–24 т</strong></td><td>crane-x.ru offer-strip vs <code>index.html</code></td><td><strong>P0</strong></td><td>SEO / Copy / Psych</td></tr>
+<tr><td>4</td><td>Live ↔ brand</td><td>Live: «IKS CRANE» с пробелом; v2: «IKSCRANE»</td><td>Live HTML vs logo/<code>brand-mark</code></td><td><strong>P0</strong></td><td>Visual / SEO</td></tr>
+<tr><td>5</td><td>About</td><td>Фраза «Реквизиты (ИНН, адрес) уточняются» бьёт по B2B-доверию</td><td><code>about/index.html</code> <code>.note</code></td><td><strong>P0</strong></td><td>Psych / Copy</td></tr>
+<tr><td>6</td><td>Формы КП</td><td>Submit = <code>preventDefault</code> + <code>alert</code>; нет реальной доставки лида</td><td><code>main.js</code> data-lead-form</td><td><strong>P0</strong></td><td>UX / Psych</td></tr>
+<tr><td>7</td><td>Аренда</td><td>Страница-оболочка: H1 + checklist + сетка т; тело = meta description</td><td><code>arenda/index.html</code></td><td><strong>P0</strong></td><td>SEO / UX / Copy</td></tr>
+<tr><td>8</td><td>Продажа</td><td>То же: тонкий контент, нет различия new/б/у, сроков, комплекта</td><td><code>prodazha/index.html</code></td><td><strong>P0</strong></td><td>SEO / Copy</td></tr>
+<tr><td>9</td><td>Splash</td><td>Нет intro; «вау» на входе отсутствует</td><td>Нет video/splash в <code>site/</code></td><td><strong>P0</strong></td><td>Visual</td></tr>
+<tr><td>10</td><td>Page-hero</td><td>Внутренние страницы: плоская серая шапка без визуального якоря — «как все»</td><td><code>.page-hero</code> в <code>main.css</code></td><td><strong>P1</strong></td><td>Visual</td></tr>
+<tr><td>11</td><td>Hero CTA</td><td>Primary = каталог, secondary = КП; для ЛПР «нужен расчёт» КП должен быть не слабее</td><td><code>index.html</code> <code>.cta-row</code></td><td><strong>P1</strong></td><td>Psych / UX</td></tr>
+<tr><td>12</td><td>Header</td><td>Кнопка «Запчасти» в brand-orange конкурирует с primary CTA сайта</td><td><code>.nav-parts-btn</code></td><td><strong>P1</strong></td><td>UX / Visual</td></tr>
+<tr><td>13</td><td>Доказательства</td><td>Клиенты — текстовые chips без лого/роли/рамки («работали на объектах…»)</td><td><code>.client-chip</code> index/about</td><td><strong>P1</strong></td><td>Psych / Copy</td></tr>
+<tr><td>14</td><td>Model cards главной</td><td>SVG-схемы вместо фото техники — OEM-lite, не премиум-каталог</td><td><code>.model-card__visual</code></td><td><strong>P1</strong></td><td>Visual</td></tr>
+<tr><td>15</td><td>Contacts</td><td>Нет адреса/режима/карты; placeholders вместо labels</td><td><code>contacts/index.html</code></td><td><strong>P1</strong></td><td>UX / a11y</td></tr>
+<tr><td>16</td><td>a11y motion</td><td><code>hero-zoom</code> 18s без <code>prefers-reduced-motion</code></td><td><code>main.css</code> <code>.hero__media img</code></td><td><strong>P1</strong></td><td>Visual</td></tr>
+<tr><td>17</td><td>Карточка модели</td><td>Сильная сторона: ТТХ + схема г/п + sticky КП — эталон воронки</td><td><code>zoomlion-tc6013-8a.html</code></td><td>— strength</td><td>UX</td></tr>
+<tr><td>18</td><td>Каталог IA</td><td>Фильтры бренд/г/п + tabs — хорошая IA</td><td><code>catalog/index.html</code></td><td>— strength</td><td>SEO / UX</td></tr>
+<tr><td>19</td><td>Offer-strip</td><td>Конкретные якоря: КП 2ч / модели / под ключ / 24/7</td><td><code>.offer-strip</code></td><td>— strength</td><td>Copy</td></tr>
+<tr><td>20</td><td>Capacity grid</td><td>Быстрый вход по тоннажу → arenda/*</td><td><code>.capacity-grid</code></td><td>— strength</td><td>UX</td></tr>
+<tr><td>21</td><td>Mobile-bar</td><td>Позвонить / Каталог / КП — правильный sticky footer</td><td><code>.mobile-bar</code></td><td>— strength</td><td>UX</td></tr>
+<tr><td>22</td><td>Process</td><td>«От звонка до крана» снижает неопределённость</td><td><code>.process</code> band-dark</td><td>— strength</td><td>Psych</td></tr>
+<tr><td>23</td><td>Типографика</td><td>Oswald + Source Sans 3 — industrial, не Inter/purple SaaS</td><td><code>:root</code> fonts</td><td>— strength</td><td>Visual</td></tr>
+<tr><td>24</td><td>Hero brand-mark</td><td>IKSCRANE hero-level (clamp 4–7rem) — бренд тест проходит на v2</td><td><code>.brand-mark</code></td><td>— strength</td><td>Visual</td></tr>
+<tr><td>25</td><td>Burger</td><td>Символ «☰» в кнопке — мелкий визуальный шум</td><td>header burger</td><td><strong>P2</strong></td><td>Visual</td></tr>
+<tr><td>26</td><td>Footer disclaimer</td><td>Честный дисклеймер схем г/п — правильно для доверия</td><td>footer-bottom</td><td>— strength</td><td>Psych</td></tr>
+<tr><td>27</td><td>Quiz CTA</td><td>«Подбор за 1 минуту» рядом с каталогом — ок как secondary</td><td>index catalog CTA</td><td><strong>P2</strong></td><td>UX</td></tr>
+<tr><td>28</td><td>Parts teaser</td><td>Хороший secondary path, но на главной занимает слот «почему мы»</td><td><code>#parts-teaser</code></td><td><strong>P2</strong></td><td>UX / SEO</td></tr>
+</tbody></table></div>
+
+<p><strong>Итого:</strong> 28 строк учёта; <strong>≥20 находок</strong>; <strong>P0 = 9</strong> (включая отсутствие splash и drift live).</p>
+
+<hr/>
+
+<h2 id="4-ощущение-лидера-gap-сейчас-цель">4. Ощущение «лидера»: gap сейчас → цель</h2>
+
+<div class="table-wrap"><table><thead><tr><th>Ось</th><th>Сейчас</th><th>Цель «современный лидер» (проверяемые правила)</th></tr></thead><tbody>
+<tr><td><strong>Визуал</strong></td><td>Сильный brand-mark + фото hero; слабые page-hero; SVG-карточки</td><td>Full-bleed hero; splash→hero непрерывный dark industrial; page-hero с photo strip 160–220px; карточки с фото/рендером или denser OEM-диаграммой</td></tr>
+<tr><td><strong>Контент</strong></td><td>Оффер конкретный; about/arenda/prodazha пустые/рискованные</td><td>Одна правда по цифрам каталога; реквизиты или снятие note; аренда/продажа = полный сервисный оффер</td></tr>
+<tr><td><strong>CTA</strong></td><td>Много кнопок; иерархия размыта «Запчастями»</td><td>Primary = КП или dual equal; secondary = каталог/тоннаж; tertiary = tel</td></tr>
+<tr><td><strong>Скорость пути</strong></td><td>Capacity → карточка → КП работает</td><td>Splash ≤4,5с + Skip; hero ≤1 экран до CTA; форма с «что будет дальше»</td></tr>
+<tr><td><strong>Доказательства</strong></td><td>Имена девелоперов текстом</td><td>Рамка: «работали с объектами…»; по возможности лого; без «лидер рынка»</td></tr>
+<tr><td><strong>Motion</strong></td><td>Reveal + hero-zoom</td><td>3 приёма: splash fade, hero rise, offer-strip stagger; reduced-motion = off</td></tr>
+</tbody></table></div>
+
+<p><strong>Вердикт:</strong> база не «устаревший шаблон 2015», а <strong>недожатый industrial mid</strong>. Сила — каталог/ТТХ/оффер. Слабость — вход без splash, тонкие service-страницы, расхождение live, псевдо-отправка форм, провал about по реквизитам.</p>
+
+<hr/>
+
+<h2 id="5-splash-тз-интеграции">5. Splash: ТЗ интеграции</h2>
+
+<h3>5.1 Ассеты</h3>
+<div class="table-wrap"><table><thead><tr><th>Что</th><th>Куда</th></tr></thead><tbody>
+<tr><td>Исходник MP4</td><td><code>site/assets/video/splash-intro.mp4</code> (копия из Downloads; ASCII-имя)</td></tr>
+<tr><td>Опционально</td><td><code>splash-intro.webm</code> (VP9) для Safari/Chrome экономии</td></tr>
+<tr><td>Poster</td><td><code>site/assets/img/splash-poster.jpg</code> — последний кадр / тёмный кадр с лого (для reduced-motion и LCP)</td></tr>
+<tr><td>Не класть</td><td>кириллицу в URL имени файла</td></tr>
+</tbody></table></div>
+
+<h3>5.2 Поведение (рекомендация под dual-приоритет)</h3>
+<div class="table-wrap"><table><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody>
+<tr><td>Когда</td><td><strong>Только первый визит</strong> на origin: <code>localStorage['ikscrane_splash_seen']='1'</code></td></tr>
+<tr><td>Альтернатива</td><td>Query <code>?splash=1</code> для демо/презентации заказчику</td></tr>
+<tr><td>Где</td><td>Только <code>/</code> и <code>/index.html</code> (не каталог/карточки — не блокировать рабочий путь ПТО)</td></tr>
+<tr><td>Длительность</td><td>Файл <strong>4,5 с</strong>; hard-cap fade-out на <code>ended</code> или <code>max(4500ms)</code>; <strong>Skip</strong> с 0,4 с</td></tr>
+<tr><td>Skip</td><td>Кнопка «Пропустить» (правый верх), Esc, клик по фону (опционально)</td></tr>
+<tr><td>После</td><td>Fade 280–360 ms → focus на hero; CTA каталог/КП уже в DOM (не размонтировать)</td></tr>
+<tr><td>Повтор</td><td>Не показывать, пока пользователь не очистит storage / <code>?splash=1</code></td></tr>
+</tbody></table></div>
+
+<h3>5.3 Разметка (контракт)</h3>
+<pre><code class="lang-html">&lt;div id="splash" class="splash" hidden data-splash&gt;
+  &lt;video class="splash__video" muted playsinline preload="metadata"
+         poster="/assets/img/splash-poster.jpg"&gt;
+    &lt;source src="/assets/video/splash-intro.webm" type="video/webm" /&gt;
+    &lt;source src="/assets/video/splash-intro.mp4" type="video/mp4" /&gt;
+  &lt;/video&gt;
+  &lt;button type="button" class="splash__skip" data-splash-skip&gt;Пропустить&lt;/button&gt;
+&lt;/div&gt;</code></pre>
+<ul>
+<li><code>muted</code> + <code>playsinline</code> обязательны для autoplay iOS.</li>
+<li><code>aria-hidden</code> на overlay после закрытия; <code>body.splash-lock { overflow:hidden }</code> только пока открыт.</li>
+</ul>
+
+<h3>5.4 a11y</h3>
+<ul>
+<li><code>prefers-reduced-motion: reduce</code> → <strong>не играть video</strong>; сразу poster 0,6 с или skip; поставить <code>seen</code>.</li>
+<li>Фокус: при открытии — на Skip; при закрытии — на <code>.brand-mark</code> или primary CTA.</li>
+<li>Не полагаться на звук (laser splash — визуал).</li>
+</ul>
+
+<h3>5.5 Performance / CWV</h3>
+<div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Правило</th></tr></thead><tbody>
+<tr><td>LCP</td><td>LCP-кандидат = <strong>hero.jpg</strong>, не video. Video <code>preload="metadata"</code>; полный файл грузить только если splash будет показан</td></tr>
+<tr><td>CLS</td><td>Overlay <code>position:fixed; inset:0</code>; не сдвигать header/hero</td></tr>
+<tr><td>INP</td><td>Skip — простой class toggle; без тяжёлых библиотек</td></tr>
+<tr><td>Вес</td><td>845 KB приемлемо для first-visit only; WebM цель ≤600 KB</td></tr>
+</tbody></table></div>
+
+<h3>5.6 Wire splash → hero</h3>
+<ol>
+<li>Splash тёмный / лазер → fade в full-bleed <code>hero__media</code> (тот же dark grade).</li>
+<li>После splash: короткий <code>rise</code> только у <code>.brand-mark</code> + h1 + cta-row (уже есть <code>rise</code> в CSS).</li>
+<li>Не дублировать логотип поверх video длинным текстом — максимум тонкий wordmark в конце ролика (если уже в MP4).</li>
+<li>CTA после splash <strong>не меняются</strong>: primary «Открыть каталог» + «Получить расчёт КП» (см. копирайт: усилить КП).</li>
+</ol>
+
+<h3>5.7 Сценарий пользовательского пути</h3>
+<pre><code class="lang-">First visit / → splash 4.5s (or Skip)
+  → hero IKSCRANE + H1 + 2 CTA
+  → offer-strip
+  → capacity / catalog / form КП</code></pre>
+
+<hr/>
+
+<h2 id="6-визуальная-система-v1">6. Визуальная система v1</h2>
+
+<h3>6.1 Токены (эволюционировать <code>:root</code>, не ломать)</h3>
+<pre><code class="lang-css">:root {
+  --brand: #e57a00;
+  --brand-dark: #c46500;
+  --ink: #15202b;
+  --ink-soft: #3a4654;
+  --steel: #5b6b7c;
+  --line: #d5dde6;
+  --paper: #f3f5f7;
+  --white: #ffffff;
+  --sand: #e8ecf0;
+  --hero-shade: rgba(12, 18, 26, 0.78);
+  --radius: 4px;          /* industrial sharp — не 16px SaaS */
+  --max: 1180px;
+  --header-h: 76px;
+  --font-display: "Oswald", "Arial Narrow", sans-serif;
+  --font-body: "Source Sans 3", "Segoe UI", sans-serif;
+  --splash-z: 100;
+}</code></pre>
+<p><strong>Запрещено:</strong> purple gradients, cream+#terracotta broadsheet, glow ради glow, emoji в UI, rounded-full pills как система.</p>
+
+<h3>6.2 Типографика</h3>
+<div class="table-wrap"><table><thead><tr><th>Роль</th><th>Правило</th></tr></thead><tbody>
+<tr><td>Brand</td><td><code>.brand-mark</code> clamp(4rem, 11vw, 7rem) — не уменьшать ниже hero-сигнала</td></tr>
+<tr><td>H1 hero</td><td>clamp(1.55–2.15rem), max 22–28ch, <strong>одна</strong> строка мысли</td></tr>
+<tr><td>Lead</td><td><strong>один</strong> абзац ≤2 строк на desktop; остальное — ниже fold</td></tr>
+<tr><td>Body</td><td>17px / lh 1.55 / ~60–72ch</td></tr>
+</tbody></table></div>
+
+<h3>6.3 Сетка / компоненты</h3>
+<ul>
+<li>Container <code>min(100%-2rem, 1180px)</code></li>
+<li>Hero: один composition — media full-bleed + shade + content bottom-left</li>
+<li>Cards: только для model/parts interaction; <strong>не</strong> в hero</li>
+<li>Buttons: primary brand / ghost on dark / outline on paper / dark for secondary technical</li>
+<li>Offer-strip: 4 колонки, denser на mobile 2×2</li>
+<li>Splash: fixed overlay, Skip ghost button</li>
+</ul>
+
+<h3>6.4 Motion (ровно 3–4 приёма)</h3>
+<ol>
+<li><strong>Splash fade-out</strong> 300ms ease</li>
+<li><strong>Hero rise</strong> (уже есть) — только после splash close / сразу если no splash</li>
+<li><strong>Reveal</strong> секций (уже есть IO) — threshold 0.15</li>
+<li><strong>Offer-strip stagger</strong> 40ms × N (новый, лёгкий)  </li>
+</ol>
+<p>Отключить 1–4 при <code>prefers-reduced-motion</code>.</p>
+
+<hr/>
+
+<h2 id="7-спецификация-to-be-по-шаблонам">7. Спецификация to-be по шаблонам</h2>
+
+<h3>7.1 Главная (<code>site/index.html</code>)</h3>
+<p><strong>Первый viewport:</strong> brand-mark IKSCRANE · 1× H1 · 1× short lead · CTA row (КП + Каталог) · full-bleed crane photo.  </p>
+<p><strong>Убрать из hero:</strong> второй <code>hero__lead</code>.  </p>
+<p><strong>Ниже:</strong> offer-strip → capacity → featured models → process → trust → lead form.  </p>
+<p><strong>Parts:</strong> оставить, но после trust или компактнее.  </p>
+<p><strong>Splash:</strong> §5.</p>
+
+<h3>7.2 Аренда (<code>arenda/index.html</code>)</h3>
+<p>Структура:</p>
+<ol>
+<li>Page-hero с photo + H1 «Аренда под ключ» + lead про смету/график  </li>
+<li>Что входит (checklist расширить: доставка, монтаж, наращивание, демонтаж, ПНР, 24/7)  </li>
+<li>Сетка тоннажа  </li>
+<li>Блок риска: «простой крана / скрытые позиции» → механизм сервиса  </li>
+<li>CTA «Запросить расчёт аренды» + tel  </li>
+<li>Ссылка в каталог / quiz</li>
+</ol>
+
+<h3>7.3 Продажа (<code>prodazha/index.html</code>)</h3>
+<ol>
+<li>Hero: new vs б/у — честно двумя путями  </li>
+<li>Что сопровождаем (подбор, поставка, консультации монтажа)  </li>
+<li>CTA каталог + КП  </li>
+<li>Не обещать наличие без сверки — «наличие подтверждаем в КП» (уже паттерн на карточке)</li>
+</ol>
+
+<h3>7.4 Карточка модели (эталон оставить, допилить)</h3>
+<ul>
+<li>Сохранить: TTX table, load diagram, sticky КП, prefilled model  </li>
+<li>Visual: усилить panel borders как OEM sheet; photo если появится  </li>
+<li>CTA copy: «Получить КП по {MODEL}» — ок</li>
+</ul>
+
+<h3>7.5 Контакты</h3>
+<ul>
+<li>Слева: телефон, режим ответа «КП за 2 часа в рабочее время», <strong>адрес/юр. блок</strong> (когда даст заказчик), мессенджер если есть  </li>
+<li>Справа: форма с <code>&lt;label&gt;</code>, поля name/phone/email/capacity/model/comment, intent аренда/продажа  </li>
+<li>После submit: честный UX — «заявка зафиксирована в браузере; свяжемся…» <strong>или</strong> подключить реальный endpoint (вне scope дизайна, но нельзя притворяться)</li>
+</ul>
+
+<h3>7.6 About (минимум для доверия)</h3>
+<ul>
+<li>Убрать «уточняются»  </li>
+<li>Либо вставить ИНН/ОГРН/адрес от заказчика, либо: «Реквизиты и договорный пакет — в КП / по запросу» <strong>без</strong> ощущения «мы не оформлены»</li>
+</ul>
+
+<hr/>
+
+<h2 id="8-воронка-и-cta-матрица">8. Воронка и CTA-матрица</h2>
+
+<h3>Воронка ЛПР</h3>
+<pre><code class="lang-">Потребность (тоннаж / объект / аренда|покупка)
+  → Доказательства (OEM бренды, ТТХ, схема г/п, процесс, клиенты)
+  → Снижение риска (под ключ, 24/7, склад МСК, дисклеймер схем, КП за 2ч)
+  → Заявка / КП / звонок</code></pre>
+
+<h3>CTA-матрица</h3>
+<div class="table-wrap"><table><thead><tr><th>Контекст</th><th>Primary</th><th>Secondary</th><th>Tertiary</th></tr></thead><tbody>
+<tr><td>Hero</td><td>Получить расчёт КП</td><td>Открыть каталог</td><td>tel в header</td></tr>
+<tr><td>Offer-strip</td><td>(не кликабельно) → scroll to form / capacity</td><td>—</td><td>—</td></tr>
+<tr><td>Capacity</td><td>→ arenda/{n}-tonny</td><td>—</td><td>—</td></tr>
+<tr><td>Model card</td><td>Запросить КП</td><td>ТТХ и схема</td><td>—</td></tr>
+<tr><td>Process end</td><td>Запросить КП</td><td>—</td><td>—</td></tr>
+<tr><td>Mobile-bar</td><td>Получить КП</td><td>Каталог</td><td>Позвонить</td></tr>
+<tr><td>Contacts</td><td>Отправить заявку</td><td>Позвонить</td><td>—</td></tr>
+</tbody></table></div>
+
+<p>Правило Psych: без «успей сегодня», без таймеров, без «осталось N».</p>
+
+<hr/>
+
+<h2 id="9-копирайт-правки-только-критичные">9. Копирайт-правки (только критичные)</h2>
+
+<h3>Hero H1 — оставить</h3>
+<p><strong>До/После:</strong> <code>Башенный кран под ваш объект — КП за 2 часа</code> — <strong>ок</strong> (боль графика + механизм скорости).</p>
+
+<h3>Hero lead — сжать до одного</h3>
+<p><strong>До:</strong> 2 абзаца (~80–100 слов суммарно).  </p>
+<p><strong>После:</strong>  </p>
+<p>&gt; Zoomlion, Liebherr, Potain под ваш вылет и высоту: аренда или продажа с монтажом и сервисом 24/7. Нужна смета — КП за 2 часа в рабочее время.</p>
+
+<h3>Offer-strip цифры</h3>
+<p><strong>Правило:</strong> одна правда. Если v2 = 158 / 4–24 т — так на live после деплоя. Пока drift — <strong>P0 sync</strong>.</p>
+
+<h3>CTA hero</h3>
+<p><strong>До:</strong> primary «Открыть каталог — 158 моделей» / ghost «Получить расчёт КП»  </p>
+<p><strong>После:</strong> primary <strong>«Получить расчёт КП»</strong> / secondary <strong>«Каталог — 158 моделей»</strong> (или dual equal weight: оба solid, КП brand / каталог dark).</p>
+
+<h3>Trust / why us</h3>
+<p><strong>До:</strong> «Техника и сервис, на которых держат сроки стройки» + chips  </p>
+<p><strong>После (добавить боль):</strong>  </p>
+<p>&gt; Срыв по крану = простой площадки. Подбираем по грузовысотной схеме, монтируем под ключ, держим склад и бригады 24/7 — чтобы срок оставался в вашей смете.</p>
+
+<h3>About note</h3>
+<p><strong>До:</strong> <code>Реквизиты (ИНН, адрес) уточняются у компании.</code>  </p>
+<p><strong>После:</strong> <code>Реквизиты ООО «ПСГ» и договорный пакет отправляем вместе с КП.</code>  </p>
+<p>*(или фактические ИНН/адрес — предпочтительно)*</p>
+
+<h3>Form success</h3>
+<p><strong>До:</strong> alert «Спасибо! …» при отсутствии бэкенда  </p>
+<p><strong>После (честно):</strong> inline message «Заявка принята. Менеджер свяжется в рабочее время (цель — КП за 2 часа).» + параллельно завести реальный приём лидов (отдельная задача).</p>
+
+<h3>Запрещено внедрять</h3>
+<p>«Лидер рынка», «лучшие в РФ», выдуманные %, фейковые отзывы.</p>
+
+<hr/>
+
+<h2 id="10-backlog-p0-p1-p2">10. Backlog P0 / P1 / P2</h2>
+
+<h3>P0 (первая итерация вёрстки)</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Задача</th><th>Size</th></tr></thead><tbody>
+<tr><td>P0-1</td><td>Интеграция splash MP4: assets, JS first-visit, Skip, reduced-motion, fade→hero</td><td><strong>M</strong></td></tr>
+<tr><td>P0-2</td><td>Hero: убрать 2-й lead; сжатый copy; CTA иерархия КП/каталог</td><td><strong>S</strong></td></tr>
+<tr><td>P0-3</td><td>Синхрон цифр/бренда с единым source of truth (158 vs 134; IKSCRANE)</td><td><strong>S</strong></td></tr>
+<tr><td>P0-4</td><td>About: убрать «уточняются»; новый safe copy</td><td><strong>S</strong></td></tr>
+<tr><td>P0-5</td><td>Forms: честный success state (без иллюзии сервера)</td><td><strong>S</strong></td></tr>
+<tr><td>P0-6</td><td>Arenda: полноценная структура §7.2</td><td><strong>M</strong></td></tr>
+<tr><td>P0-7</td><td>Prodazha: структура §7.3</td><td><strong>M</strong></td></tr>
+<tr><td>P0-8</td><td><code>prefers-reduced-motion</code> для hero-zoom + splash</td><td><strong>S</strong></td></tr>
+</tbody></table></div>
+
+<h3>P1</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Задача</th><th>Size</th></tr></thead><tbody>
+<tr><td>P1-1</td><td>Page-hero visual upgrade (photo strip) на внутренних</td><td><strong>M</strong></td></tr>
+<tr><td>P1-2</td><td>Contacts: labels, адрес/режим, intent</td><td><strong>M</strong></td></tr>
+<tr><td>P1-3</td><td>Nav «Запчасти» — secondary style (не primary orange)</td><td><strong>S</strong></td></tr>
+<tr><td>P1-4</td><td>Client proof framing + опционально лого</td><td><strong>M</strong></td></tr>
+<tr><td>P1-5</td><td>Model card visuals: photo pipeline или denser art</td><td><strong>L</strong></td></tr>
+<tr><td>P1-6</td><td>Offer-strip stagger motion</td><td><strong>S</strong></td></tr>
+<tr><td>P1-7</td><td>Poster + WebM для splash</td><td><strong>S</strong></td></tr>
+</tbody></table></div>
+
+<h3>P2</h3>
+<div class="table-wrap"><table><thead><tr><th>ID</th><th>Задача</th><th>Size</th></tr></thead><tbody>
+<tr><td>P2-1</td><td>Замена burger ☰ на SVG</td><td><strong>S</strong></td></tr>
+<tr><td>P2-2</td><td>Компакт parts-teaser / перенос</td><td><strong>S</strong></td></tr>
+<tr><td>P2-3</td><td>Quiz secondary polish</td><td><strong>S</strong></td></tr>
+<tr><td>P2-4</td><td>Реальный endpoint форм (вне чистого дизайна)</td><td><strong>L</strong></td></tr>
+</tbody></table></div>
+
+<p><strong>Оценка:</strong> S ≤0,5д · M ≤1,5д · L &gt;1,5д (один исполнитель Cursor).</p>
+
+<hr/>
+
+<h2 id="11-самопроверка-criteria">11. Самопроверка Criteria</h2>
+
+<ul>
+<li>[x] ≥20 конкретных находок с привязкой к файлу/URL  </li>
+<li>[x] ≥6 P0 (факт: 9 P0 в аудите + 8 P0 backlog)  </li>
+<li>[x] Полный сценарий hero + splash (когда / skip / куда / CTA)  </li>
+<li>[x] Воронка ЛПР: потребность → доказательства → риск ↓ → КП  </li>
+<li>[x] Чеклист психолога доверия:</li>
+<li>[x] Боль словами клиента (простой / смета / график)</li>
+<li>[x] Есть рамка «чем не являемся» / честные границы (схемы = ориентир; наличие в КП)</li>
+<li>[x] Нет фейковых цифр/отзывов в спецификации</li>
+<li>[x] CTA без ложного urgency</li>
+<li>[x] Цвет/шрифт industrial calm (оранжевый акцент, slate ink — не alarm neon)</li>
+<li>[x] Риск закрывается сервисом 24/7 + под ключ + КП 2ч</li>
+<li>[x] «Современный лидер» = токены + motion + иерархия, не лозунг  </li>
+<li>[x] Спека достаточна для вёрстки в <code>Сайт Crane-X-v2</code> без доп. брифа  </li>
+<li>[x] Каждый P0 применим в <code>site/</code> на следующей итерации  </li>
+<li>[x] Исходник <code>Сайт Crane-X</code> не менялся  </li>
+</ul>
+
+<hr/>
+
+<h3>Вклад специалистов (сводка)</h3>
+<div class="table-wrap"><table><thead><tr><th>Специалист</th><th>Вклад</th></tr></thead><tbody>
+<tr><td>UX</td><td>Воронка, CTA-матрица, структура arenda/prodazha/contacts, splash non-blocking</td></tr>
+<tr><td>Copy</td><td>Hero lead, trust, about, form success</td></tr>
+<tr><td>Psych</td><td>Чеклист доверия, запрет суперлативов, честные формы</td></tr>
+<tr><td>Visual</td><td>Токены, splash wire, motion 3–4, page-hero, card visuals</td></tr>
+<tr><td>SEO/IA</td><td>Drift live, thin pages, catalog IA preserve</td></tr>
+</tbody></table></div>
+
+<p><strong>Следующий шаг после утверждения:</strong> вёрстка P0 в <code>Сайт Crane-X-v2</code> (код), превью <code>npx serve site -l 3020</code>.</p>
+
+</main>
+<p class="footer">Документ для владельца IKSCRANE/ПСГ и вёрстки в Cursor. Исходник Сайт Crane-X не изменялся.</p>
+</body>
+</html>
