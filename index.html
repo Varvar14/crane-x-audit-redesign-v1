@@ -40,10 +40,10 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
   <div class="brand">IKSCRANE · Crane-X</div>
   <h1>Полный аудит + спецификация редизайна v1</h1>
   <p>Рабочая копия Сайт Crane-X-v2 · splash MP4 4,5 с · приоритет: вау на входе + конверсия в КП</p>
-  <div class="meta"><span class="chip">v1.0</span><span class="chip">2026-12-14</span><span class="chip">public share</span></div>
+  <div class="meta"><span class="chip">v1.1</span><span class="chip">2026-12-14</span><span class="chip">public share</span></div>
 </header>
 <main class="wrap">
-<p><strong>Версия:</strong> 1.0 · <strong>Дата:</strong> 2026-12-14  </p>
+<p><strong>Версия:</strong> 1.1 · <strong>Дата:</strong> 2026-12-14  </p>
 <p><strong>Рабочая копия:</strong> <code>Сайт Crane-X-v2</code> · <strong>Live:</strong> https://crane-x.ru/  </p>
 <p><strong>Бренд:</strong> IKSCRANE / ООО «ПСГ»  </p>
 <p><strong>Приоритет заказчика:</strong> «вау» на входе (splash + hero) <strong>и</strong> максимум конверсии в КП  </p>
@@ -67,6 +67,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
 <tr><td><code>site/about/index.html</code></td><td>Доверие / реквизиты</td></tr>
 <tr><td><code>site/assets/css/main.css</code></td><td>Токены, hero, motion, mobile-bar</td></tr>
 <tr><td><code>site/assets/js/main.js</code></td><td>Меню, reveal, submit форм</td></tr>
+<tr><td><code>site/assets/data/models.json</code></td><td>158 моделей (<code>slug</code>) — источник счётчика каталога</td></tr>
 </tbody></table></div>
 
 <h3>Live</h3>
@@ -117,6 +118,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
 <tr><td>7</td><td>Аренда</td><td>Страница-оболочка: H1 + checklist + сетка т; тело = meta description</td><td><code>arenda/index.html</code></td><td><strong>P0</strong></td><td>SEO / UX / Copy</td></tr>
 <tr><td>8</td><td>Продажа</td><td>То же: тонкий контент, нет различия new/б/у, сроков, комплекта</td><td><code>prodazha/index.html</code></td><td><strong>P0</strong></td><td>SEO / Copy</td></tr>
 <tr><td>9</td><td>Splash</td><td>Нет intro; «вау» на входе отсутствует</td><td>Нет video/splash в <code>site/</code></td><td><strong>P0</strong></td><td>Visual</td></tr>
+<tr><td>9a</td><td>Главная · пути</td><td>Hero-медиа и часть ссылок <strong>relative</strong> (<code>assets/...</code>), шапка — <code>/assets/...</code> → риск 404 на части URL</td><td><code>index.html</code> L59 vs L18</td><td><strong>P0</strong></td><td>SEO / UX</td></tr>
 <tr><td>10</td><td>Page-hero</td><td>Внутренние страницы: плоская серая шапка без визуального якоря — «как все»</td><td><code>.page-hero</code> в <code>main.css</code></td><td><strong>P1</strong></td><td>Visual</td></tr>
 <tr><td>11</td><td>Hero CTA</td><td>Primary = каталог, secondary = КП; для ЛПР «нужен расчёт» КП должен быть не слабее</td><td><code>index.html</code> <code>.cta-row</code></td><td><strong>P1</strong></td><td>Psych / UX</td></tr>
 <tr><td>12</td><td>Header</td><td>Кнопка «Запчасти» в brand-orange конкурирует с primary CTA сайта</td><td><code>.nav-parts-btn</code></td><td><strong>P1</strong></td><td>UX / Visual</td></tr>
@@ -136,9 +138,13 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
 <tr><td>26</td><td>Footer disclaimer</td><td>Честный дисклеймер схем г/п — правильно для доверия</td><td>footer-bottom</td><td>— strength</td><td>Psych</td></tr>
 <tr><td>27</td><td>Quiz CTA</td><td>«Подбор за 1 минуту» рядом с каталогом — ок как secondary</td><td>index catalog CTA</td><td><strong>P2</strong></td><td>UX</td></tr>
 <tr><td>28</td><td>Parts teaser</td><td>Хороший secondary path, но на главной занимает слот «почему мы»</td><td><code>#parts-teaser</code></td><td><strong>P2</strong></td><td>UX / SEO</td></tr>
+<tr><td>29</td><td>Каталог</td><td>Упоминание <strong>sutekkran.ru</strong> в пользовательском тексте — лишний шум для ЛПР</td><td><code>catalog/index.html</code> intro</td><td><strong>P2</strong></td><td>Copy / SEO</td></tr>
+<tr><td>30</td><td>Hero copy</td><td>«кран уже завтра» — пограничный urgency без гарантии</td><td><code>index.html</code> hero lead</td><td><strong>P2</strong></td><td>Psych</td></tr>
 </tbody></table></div>
 
-<p><strong>Итого:</strong> 28 строк учёта; <strong>≥20 находок</strong>; <strong>P0 = 9</strong> (включая отсутствие splash и drift live).</p>
+<p><strong>Итого:</strong> 30 строк учёта; <strong>P0 = 10</strong> (включая пути к hero и drift live).</p>
+
+<p><strong>Доп. v1.1 (сверка параллельного аудита):</strong> splash overlay — <strong>«Получить КП»</strong> (и опц. tel) без ожидания конца ролика; hard-cap <strong>4 с</strong> при длине файла 4,5 с; <code>fetchpriority="high"</code> на <code>hero.jpg</code>.</p>
 
 <hr/>
 
@@ -173,7 +179,8 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
 <tr><td>Альтернатива</td><td>Query <code>?splash=1</code> для демо/презентации заказчику</td></tr>
 <tr><td>Где</td><td>Только <code>/</code> и <code>/index.html</code> (не каталог/карточки — не блокировать рабочий путь ПТО)</td></tr>
 <tr><td>Длительность</td><td>Файл <strong>4,5 с</strong>; hard-cap fade-out на <code>ended</code> или <code>max(4500ms)</code>; <strong>Skip</strong> с 0,4 с</td></tr>
-<tr><td>Skip</td><td>Кнопка «Пропустить» (правый верх), Esc, клик по фону (опционально)</td></tr>
+<tr><td>Skip</td><td>Кнопка «Пропустить» (правый верх), Esc, клик по фону после <strong>0,8 с</strong> (debounce)</td></tr>
+<tr><td>КП на splash</td><td>Ссылка <strong>«Получить КП»</strong> на overlay (закрывает splash → <code>/contacts/</code>); опц. иконка tel</td></tr>
 <tr><td>После</td><td>Fade 280–360 ms → focus на hero; CTA каталог/КП уже в DOM (не размонтировать)</td></tr>
 <tr><td>Повтор</td><td>Не показывать, пока пользователь не очистит storage / <code>?splash=1</code></td></tr>
 </tbody></table></div>
@@ -201,7 +208,7 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
 
 <h3>5.5 Performance / CWV</h3>
 <div class="table-wrap"><table><thead><tr><th>Метрика</th><th>Правило</th></tr></thead><tbody>
-<tr><td>LCP</td><td>LCP-кандидат = <strong>hero.jpg</strong>, не video. Video <code>preload="metadata"</code>; полный файл грузить только если splash будет показан</td></tr>
+<tr><td>LCP</td><td>LCP-кандидат = <strong>hero.jpg</strong> + <code>fetchpriority="high"</code>; video <code>preload="none"</code> до решения показать splash; на repeat visit не грузить video</td></tr>
 <tr><td>CLS</td><td>Overlay <code>position:fixed; inset:0</code>; не сдвигать header/hero</td></tr>
 <tr><td>INP</td><td>Skip — простой class toggle; без тяжёлых библиотек</td></tr>
 <tr><td>Вес</td><td>845 KB приемлемо для first-visit only; WebM цель ≤600 KB</td></tr>
@@ -396,6 +403,8 @@ hr{border:0;border-top:1px solid var(--line);margin:1.75rem 0}
 <tr><td>P0-6</td><td>Arenda: полноценная структура §7.2</td><td><strong>M</strong></td></tr>
 <tr><td>P0-7</td><td>Prodazha: структура §7.3</td><td><strong>M</strong></td></tr>
 <tr><td>P0-8</td><td><code>prefers-reduced-motion</code> для hero-zoom + splash</td><td><strong>S</strong></td></tr>
+<tr><td>P0-9</td><td>Унифицировать пути <code>/assets/...</code> на главной (hero, section img)</td><td><strong>S</strong></td></tr>
+<tr><td>P0-10</td><td>Splash: overlay-CTA «Получить КП» + hard-cap 4 с при файле 4,5 с</td><td><strong>S</strong></td></tr>
 </tbody></table></div>
 
 <h3>P1</h3>

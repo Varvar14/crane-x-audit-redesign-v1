@@ -1,6 +1,6 @@
 # Crane-X: полный аудит + спецификация редизайна v1 (с интеграцией splash)
 
-**Версия:** 1.0 · **Дата:** 2026-12-14  
+**Версия:** 1.1 · **Дата:** 2026-12-14  
 **Рабочая копия:** `Сайт Crane-X-v2` · **Live:** https://crane-x.ru/  
 **Бренд:** IKSCRANE / ООО «ПСГ»  
 **Приоритет заказчика:** «вау» на входе (splash + hero) **и** максимум конверсии в КП  
@@ -25,6 +25,7 @@
 | `site/about/index.html` | Доверие / реквизиты |
 | `site/assets/css/main.css` | Токены, hero, motion, mobile-bar |
 | `site/assets/js/main.js` | Меню, reveal, submit форм |
+| `site/assets/data/models.json` | 158 моделей (`slug`) — источник счётчика каталога |
 
 ### Live
 - https://crane-x.ru/ — сверка брендинга и оффер-цифр (факт расхождения с v2)
@@ -65,6 +66,7 @@
 | 7 | Аренда | Страница-оболочка: H1 + checklist + сетка т; тело = meta description | `arenda/index.html` | **P0** | SEO / UX / Copy |
 | 8 | Продажа | То же: тонкий контент, нет различия new/б/у, сроков, комплекта | `prodazha/index.html` | **P0** | SEO / Copy |
 | 9 | Splash | Нет intro; «вау» на входе отсутствует | Нет video/splash в `site/` | **P0** | Visual |
+| 9a | Главная · пути | Hero-медиа и часть ссылок **relative** (`assets/...`), шапка — `/assets/...` → риск 404 на части URL | `index.html` L59 vs L18 | **P0** | SEO / UX |
 | 10 | Page-hero | Внутренние страницы: плоская серая шапка без визуального якоря — «как все» | `.page-hero` в `main.css` | **P1** | Visual |
 | 11 | Hero CTA | Primary = каталог, secondary = КП; для ЛПР «нужен расчёт» КП должен быть не слабее | `index.html` `.cta-row` | **P1** | Psych / UX |
 | 12 | Header | Кнопка «Запчасти» в brand-orange конкурирует с primary CTA сайта | `.nav-parts-btn` | **P1** | UX / Visual |
@@ -84,8 +86,12 @@
 | 26 | Footer disclaimer | Честный дисклеймер схем г/п — правильно для доверия | footer-bottom | — strength | Psych |
 | 27 | Quiz CTA | «Подбор за 1 минуту» рядом с каталогом — ок как secondary | index catalog CTA | **P2** | UX |
 | 28 | Parts teaser | Хороший secondary path, но на главной занимает слот «почему мы» | `#parts-teaser` | **P2** | UX / SEO |
+| 29 | Каталог | Упоминание **sutekkran.ru** в пользовательском тексте — лишний шум для ЛПР | `catalog/index.html` intro | **P2** | Copy / SEO |
+| 30 | Hero copy | «кран уже завтра» — пограничный urgency без гарантии | `index.html` hero lead | **P2** | Psych |
 
-**Итого:** 28 строк учёта; **≥20 находок**; **P0 = 9** (включая отсутствие splash и drift live).
+**Итого:** 30 строк учёта; **P0 = 10** (включая пути к hero и drift live).
+
+**Доп. v1.1 (сверка параллельного аудита):** splash overlay — **«Получить КП»** (и опц. tel) без ожидания конца ролика; hard-cap **4 с** при длине файла 4,5 с; `fetchpriority="high"` на `hero.jpg`.
 
 ---
 
@@ -121,7 +127,8 @@
 | Альтернатива | Query `?splash=1` для демо/презентации заказчику |
 | Где | Только `/` и `/index.html` (не каталог/карточки — не блокировать рабочий путь ПТО) |
 | Длительность | Файл **4,5 с**; hard-cap fade-out на `ended` или `max(4500ms)`; **Skip** с 0,4 с |
-| Skip | Кнопка «Пропустить» (правый верх), Esc, клик по фону (опционально) |
+| Skip | Кнопка «Пропустить» (правый верх), Esc, клик по фону после **0,8 с** (debounce) |
+| КП на splash | Ссылка **«Получить КП»** на overlay (закрывает splash → `/contacts/`); опц. иконка tel |
 | После | Fade 280–360 ms → focus на hero; CTA каталог/КП уже в DOM (не размонтировать) |
 | Повтор | Не показывать, пока пользователь не очистит storage / `?splash=1` |
 
@@ -147,7 +154,7 @@
 ### 5.5 Performance / CWV
 | Метрика | Правило |
 |---------|---------|
-| LCP | LCP-кандидат = **hero.jpg**, не video. Video `preload="metadata"`; полный файл грузить только если splash будет показан |
+| LCP | LCP-кандидат = **hero.jpg** + `fetchpriority="high"`; video `preload="none"` до решения показать splash; на repeat visit не грузить video |
 | CLS | Overlay `position:fixed; inset:0`; не сдвигать header/hero |
 | INP | Skip — простой class toggle; без тяжёлых библиотек |
 | Вес | 845 KB приемлемо для first-visit only; WebM цель ≤600 KB |
@@ -332,6 +339,8 @@ First visit / → splash 4.5s (or Skip)
 | P0-6 | Arenda: полноценная структура §7.2 | **M** |
 | P0-7 | Prodazha: структура §7.3 | **M** |
 | P0-8 | `prefers-reduced-motion` для hero-zoom + splash | **S** |
+| P0-9 | Унифицировать пути `/assets/...` на главной (hero, section img) | **S** |
+| P0-10 | Splash: overlay-CTA «Получить КП» + hard-cap 4 с при файле 4,5 с | **S** |
 
 ### P1
 | ID | Задача | Size |
